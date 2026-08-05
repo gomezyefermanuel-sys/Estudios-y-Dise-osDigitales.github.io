@@ -1,0 +1,332 @@
+        /* ==============================================
+           RESET & VARIABLES GLOBALES
+           ============================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-header: #111827;
+            --accent-cyan: #38bdf8;
+            --accent-blue: #0284c7;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* ==============================================
+           HEADER & NAVEGACIÓN FIJA
+           ============================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* ==============================================
+           SECCIONES GENERALES Y EFECTO HOJA DE CATÁLOGO
+           ============================================== */
+        section {
+            padding: 100px 8% 80px 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tagline {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        /* ==============================================
+           SECCIÓN INICIO / HERO
+           ============================================== */
+        #inicio {
+            text-align: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 70%);
+        }
+
+        #inicio h1 {
+            font-size: 3.2rem;
+            max-width: 900px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #inicio p {
+            max-width: 650px;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-cyan);
+            color: var(--bg-dark);
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+        }
+
+        /* ==============================================
+           SECCIÓN NOSOTROS
+           ============================================== */
+        #nosotros {
+            text-align: center;
+            align-items: center;
+        }
+
+        .about-card {
+            background-color: var(--bg-card);
+            padding: 50px;
+            border-radius: 16px;
+            max-width: 850px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        /* ==============================================
+           SECCIÓN SERVICIOS
+           ============================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Estilos existentes con pequeños ajustes de maquetación */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            /* Mantiene la imagen dentro de los bordes redondeados */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+        }
+
+        /* 1. Nuevo: Ajustes para la imagen superior */
+        .card-image {
+            width: 100%;
+            height: 180px;
+            /* Ajusta la altura según tu diseño */
+            object-fit: cover;
+            /* Evita que la imagen se deforme o estire */
+            display: block;
+        }
+
+        /* Contenedor interno para mantener el padding original alrededor del texto */
+        .card-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card h2 {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            /* Espacio antes del botón */
+            flex-grow: 1;
+            /* Empuja el botón al fondo si hay varias tarjetas */
+        }
+
+        /* 2. Nuevo: Estilo del botón de Cotizar */
+        .card-btn {
+            display: inline-block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .card-btn:hover {
+            background-color: var(--accent-cyan);
+            color: #ffffff;
+            /* O el color de fondo oscuro que utilices */
+        }
+
+        /* ==============================================
+           SECCIÓN CONTACTO
+           ============================================== */
+        #contacto {
+            text-align: center;
+            align-items: center;
+        }
+
+        .contact-box {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-top: 30px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .info-item {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            color: #f1f5f9;
+        }
+
+        .info-item strong {
+            color: var(--accent-cyan);
+        }
+
+        /* ==============================================
+           FOOTER GENERAL
+           ============================================== */
+        footer {
+            background-color: var(--bg-header);
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .about-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.about-video video{
+    width:450px;
+    max-width:100%;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.about-card{
+    max-width:500px;
+}
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            #inicio h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
